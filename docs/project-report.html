@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Voice Work Receipt — Project Report</title>
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #e8ebee; color: #1f2933; font-family: Arial, Helvetica, sans-serif; }
+    .page { width: 210mm; height: 297mm; margin: 0 auto 8mm; padding: 10mm 16mm 9mm; display: flex; flex-direction: column; overflow: hidden; background: #fff; page-break-after: always; }
+    .page:last-child { page-break-after: auto; }
+    header { height: 9mm; display: flex; align-items: flex-start; color: #164e78; border-bottom: .35mm solid #b9c8d5; font-size: 9pt; font-weight: 700; letter-spacing: .03em; }
+    main { flex: 1; padding-top: 7mm; }
+    footer { height: 7mm; padding-top: 2.5mm; color: #526675; border-top: .3mm solid #cbd5dd; text-align: right; font-size: 8.5pt; }
+    h1, h2, h3 { margin: 0; color: #123f63; }
+    h1 { font-size: 29pt; line-height: 1.08; letter-spacing: -.6pt; }
+    h2 { margin-bottom: 5mm; font-size: 20pt; line-height: 1.15; }
+    h3 { margin-bottom: 2mm; font-size: 12.5pt; }
+    p { margin: 0 0 3.5mm; font-size: 10.2pt; line-height: 1.48; }
+    ul, ol { margin: 1.5mm 0 4mm; padding-left: 6mm; }
+    li { margin: 0 0 2mm; font-size: 9.9pt; line-height: 1.4; }
+    strong { color: #162f43; }
+    .overline { margin-bottom: 3mm; color: #246a98; font-size: 9pt; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .subtitle { max-width: 165mm; margin: 5mm 0; color: #364f61; font-size: 14pt; line-height: 1.45; }
+    .aim { margin: 5mm 0; padding: 4mm 5mm; background: #edf5fa; border-left: 1.2mm solid #246a98; }
+    .aim p { margin: 0; font-size: 11pt; }
+    .hero-image { width: 100%; height: 106mm; object-fit: contain; margin-top: 3mm; border: .3mm solid #d3dce3; background: #f8f8f5; }
+    .caption { margin: 1.5mm 0 0; color: #5c6f7c; font-size: 8.2pt; text-align: center; }
+    .status-line { margin-top: 4mm; display: flex; flex-wrap: wrap; gap: 2mm; }
+    .tag { padding: 1.5mm 2.5mm; color: #164e78; background: #edf5fa; border: .25mm solid #b9d1e1; border-radius: 8mm; font-size: 8.5pt; font-weight: 700; }
+    .story { margin: 3mm 0 6mm; padding: 5mm; background: #f7f9fb; border: .3mm solid #d9e1e7; }
+    .story .numbers { margin: 4mm 0; display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 3mm; text-align: center; }
+    .story .numbers div { padding: 3mm; background: #fff; border: .3mm solid #d7e0e7; }
+    .story .numbers strong { display: block; margin-top: 1mm; color: #164e78; font-size: 18pt; }
+    .story .numbers .loss strong { color: #a43e35; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
+    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+    .panel { padding: 4mm; border: .3mm solid #d5dee5; background: #fff; }
+    .panel.blue { background: #f2f7fa; border-color: #c5d9e6; }
+    .panel p:last-child, .panel ul:last-child { margin-bottom: 0; }
+    .flow { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4mm; counter-reset: step; }
+    .flow-step { position: relative; min-height: 37mm; padding: 5mm 5mm 4mm 14mm; border: .3mm solid #cdd9e2; background: #f9fbfc; }
+    .flow-step::before { counter-increment: step; content: counter(step); position: absolute; top: 5mm; left: 4mm; width: 7mm; height: 7mm; display: grid; place-items: center; color: white; background: #1d5d89; border-radius: 50%; font-size: 8pt; font-weight: 700; }
+    .flow-step p { margin: 0; font-size: 9.4pt; }
+    .callout { margin: 5mm 0; padding: 4mm 5mm; color: #173d58; background: #eef6f3; border-left: 1mm solid #2d7b68; }
+    .callout p { margin: 0; }
+    .fact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 4mm 0 6mm; }
+    .fact { padding: 5mm 4mm; border-top: 1.2mm solid #246a98; background: #f5f8fa; }
+    .fact strong { display: block; color: #164e78; font-size: 20pt; }
+    .fact span { display: block; margin-top: 2mm; font-size: 9pt; line-height: 1.35; }
+    .architecture { margin: 5mm 0; display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 2mm; }
+    .arch-box { padding: 4mm; border: .35mm solid #b8cad7; background: #f7fafc; }
+    .arch-box p { margin: 0; font-size: 9pt; }
+    .arrow { display: grid; place-items: center; color: #246a98; font-size: 18pt; }
+    table { width: 100%; border-collapse: collapse; margin: 3mm 0 5mm; }
+    th { padding: 2.5mm; color: #fff; background: #1a527b; font-size: 8.8pt; text-align: left; }
+    td { padding: 2.5mm; border-bottom: .25mm solid #d7e0e6; vertical-align: top; font-size: 8.5pt; line-height: 1.35; }
+    tr:nth-child(even) td { background: #f8fafb; }
+    .checklist { list-style: none; padding: 0; }
+    .checklist li { position: relative; padding-left: 6mm; }
+    .checklist li::before { content: '✓'; position: absolute; left: 0; color: #1b6f59; font-weight: 700; }
+    .risk { margin-bottom: 3mm; padding: 3.5mm 4mm; border-left: 1mm solid #d5a43b; background: #fffaf0; }
+    .risk h3 { font-size: 11pt; }
+    .risk p { margin: 0; font-size: 9.2pt; }
+    .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 4mm 0 6mm; }
+    .phase { padding: 4mm; border-top: 1.2mm solid #246a98; background: #f5f8fa; }
+    .phase small { color: #246a98; font-weight: 700; }
+    .phase p { margin: 2mm 0 0; font-size: 9.1pt; }
+    .metric-table td:first-child { width: 28%; color: #164e78; font-weight: 700; }
+    .closing { margin: 7mm 0; padding: 7mm; text-align: center; border: .5mm solid #aac1d1; background: #f4f8fb; }
+    .closing p { margin: 0; color: #164e78; font-size: 15pt; font-weight: 700; line-height: 1.4; }
+    .note { color: #5c6f7c; font-size: 8.5pt; }
+    code { color: #123f63; font-family: Consolas, monospace; font-size: 9pt; }
+    @media print { html, body { background: #fff; } .page { margin: 0; } }
+  </style>
+</head>
+<body>
+  <section class="page">
+    <header>Voice Work Receipt</header>
+    <main>
+      <div class="overline">Round 2 working prototype report</div>
+      <h1>Voice Work Receipt</h1>
+      <p class="subtitle">A voice-first way for daily-wage construction workers and small contractors to preserve the terms they agreed before work begins.</p>
+      <div class="aim"><p><strong>Aim:</strong> turn a spoken agreement into a dated, replayable receipt that becomes “confirmed by both” only when the worker and contractor approve the same terms.</p></div>
+      <img class="hero-image" src="app-preview.png" alt="Working Voice Work Receipt prototype showing the wage-dispute example, five language choices and voice receipt interface" />
+      <p class="caption">Figure 1. Main screen of the working Docker prototype.</p>
+      <div class="status-line">
+        <span class="tag">Live voice input</span><span class="tag">Five language options</span><span class="tag">Two-party confirmation</span><span class="tag">No API key</span><span class="tag">Docker Compose</span>
+      </div>
+    </main>
+    <footer>Page 1 of 10</footer>
+  </section>
+
+  <section class="page">
+    <header>Voice Work Receipt</header>
+    <main>
+      <div class="overline">Problem and solution</div>
+      <h2>A verbal agreement is easy to make and easy to rewrite later</h2>
+      <div class="story">
+        <p>A worker accepts a six-day masonry job at ₹750 per day. At payday, the contractor remembers ₹700. The worker loses ₹300 if there is no record, but neither person has anything stronger than memory.</p>
+        <div class="numbers"><div>Worker recalls<strong>₹750</strong></div><span>vs.</span><div>Contractor recalls<strong>₹700</strong></div><span>→</span><div class="loss">Weekly gap<strong>₹300</strong></div></div>
+        <p class="note">For a migrant worker sending money home, this difference can reduce the amount available for food, travel, medicine or school expenses.</p>
+      </div>
+      <div class="two-col">
+        <div>
+          <h3>Who faces it</h3>
+          <p>Daily-wage and migrant construction workers take short engagements at labour chowks, site gates and small building projects. Rates, hours, overtime, advances and payment dates are usually settled through conversation.</p>
+          <p>Small contractors face a related problem. They may manage different terms for several workers at once and rely on memory, calls or informal notes.</p>
+        </div>
+        <div>
+          <h3>Why current methods fail</h3>
+          <ul>
+            <li>Paper contracts are uncommon for short jobs and may require reading or writing support.</li>
+            <li>Chat-based forms assume a smartphone, mobile data and confidence with a written script.</li>
+            <li>A private voice note records only one person’s version.</li>
+            <li>Different languages and number expressions make money errors more likely.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout"><p><strong>The design decision is simple:</strong> the agreement already happens through speech, so the receipt should begin with speech as well.</p></div>
+      <h3>Proposed solution</h3>
+      <p>The worker speaks the complete job arrangement in a chosen language. The service extracts the important terms, asks the worker to check uncertain fields and repeats money digit by digit. The contractor then hears the same structured terms and confirms or proposes a correction. The final receipt preserves what was said, who confirmed it and when.</p>
+    </main>
+    <footer>Page 2 of 10</footer>
+  </section>
+
+  <section class="page">
+    <header>Voice Work Receipt</header>
+    <main>
+      <div class="overline">Core functionality</div>
+      <h2>One complete voice flow, from consent to receipt</h2>
+      <div class="flow">
+        <div class="flow-step"><h3>Separate consent</h3><p>The worker first hears a recording notice and gives spoken consent. The contractor is asked separately. Recording does not begin silently.</p></div>
+        <div class="flow-step"><h3>Natural worker speech</h3><p>The worker can speak for up to 60 seconds, including brief pauses. The transcript accumulates instead of stopping after the first short utterance.</p></div>
+        <div class="flow-step"><h3>Structured terms</h3><p>The local parser links nearby numbers to wage, hours, overtime and advance instead of treating every number alike. Missing values remain visibly missing.</p></div>
+        <div class="flow-step"><h3>Worker review</h3><p>Every field can be corrected by typing or by a focused voice answer. A correction to the wage requires the worker to confirm the amount again.</p></div>
+        <div class="flow-step"><h3>Indian Number Guard</h3><p>Expressions such as “saat sau pachaas” are normalized, then ₹750 is spoken as 7-5-0. Critical money values are never accepted silently.</p></div>
+        <div class="flow-step"><h3>Contractor confirmation</h3><p>The prototype simulates the second call. The contractor hears identical terms and answers in Hindi, Bhojpuri, Bengali, Telugu or English.</p></div>
+        <div class="flow-step"><h3>Correction without overwrite</h3><p>A contractor change is stored beside the worker’s original value and returned to the worker. It cannot replace the original without acceptance.</p></div>
+        <div class="flow-step"><h3>Evidence state</h3><p>Only matching approvals create a green “Confirmed by both” receipt with timestamps, audio playback, correction history and text download.</p></div>
+      </div>
+      <div class="callout"><p>The key innovation is not speech-to-text by itself. It is a two-voice agreement loop with number protection and visible evidence strength.</p></div>
+      <h3>Language handling</h3>
+      <p>Hindi/Hinglish, Bhojpuri, Bengali, Telugu and Indian English can be selected independently on the worker and contractor sides. Browser recognition may return Indic script; the intent detector therefore understands responses such as “हाँ”, “নहीं”, “হ্যাঁ”, “না”, “అవును” and “కాదు”, as well as Roman forms such as “haan” and “nahi”.</p>
+    </main>
+    <footer>Page 3 of 10</footer>
+  </section>
+
+  <section class="page">
+    <header>Voice Work Receipt</header>
+    <main>
+      <div class="overline">Working prototype</div>
+      <h2>What has been built and tested</h2>
+      <div class="two-col">
+        <div class="panel blue">
+          <h3>Voice interaction</h3>
+          <ul class="checklist">
+            <li>Live browser microphone input</li>
+            <li>60-second continuous worker capture</li>
+            <li>Original audio recording</li>
+            <li>Interim and accumulated transcript</li>
+            <li>Spoken consent, questions and readback</li>
+          </ul>
+        </div>
+        <div class="panel blue">
+          <h3>Agreement integrity</h3>
+          <ul class="checklist">
+            <li>Context-aware field extraction</li>
+            <li>Per-field voice correction</li>
+            <li>Digit-by-digit wage confirmation</li>
+            <li>Non-destructive proposed changes</li>
+            <li>Distinct receipt evidence states</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fact-grid">
+        <div class="fact"><strong>33/33</strong><span>automated parser, language-intent and receipt-state tests passing</span></div>
+        <div class="fact"><strong>2,110</strong><span>original TypeScript, TSX and CSS source lines in the checked project</span></div>
+        <div class="fact"><strong>0 keys</strong><span>required to start or demonstrate the complete prototype</span></div>
+      </div>
+      <h3>Independent startup</h3>
+      <p>The repository contains a multi-stage Docker build and Nginx runtime. Evaluators can start the complete application with <code>docker compose up</code> and open port 3000. The application displays its real main screen without a <code>.env</code> file or secret key.</p>
+      <table>
+        <thead><tr><th>Verification</th><th>Result</th><th>What it demonstrates</th></tr></thead>
+        <tbody>
+          <tr><td>TypeScript check</td><td>Pass</td><td>Strict type checking succeeds.</td></tr>
+          <tr><td>Automated tests</td><td>33 passed</td><td>Indian numbers, five-language intents, extraction and receipt state changes behave as expected.</td></tr>
+          <tr><td>Production build</td><td>Pass</td><td>Vite creates the deployable static application.</td></tr>
+          <tr><td>Docker health</td><td>Healthy</td><td>Nginx serves the real application on <code>3000:80</code>.</td></tr>
+          <tr><td>Secret scan</td><td>No match</td><td>No common API-key or private-key pattern was found.</td></tr>
+        </tbody>
+      </table>
+      <p class="note">The browser speech engine still requires a supported Chrome or Edge environment and may use the browser vendor’s network service. This dependency is stated rather than hidden.</p>
+    </main>
+    <footer>Page 4 of 10</footer>
+  </section>
+
+  <section class="page">
+    <header>Voice Work Receipt</header>
+    <main>
+      <div class="overline">Target users and addressable market</div>
+      <h2>Built for workers first, but useful to both sides of the job</h2>
+      <div class="three-col">
+        <div class="panel"><h3>Primary user</h3><p>Daily-wage and migrant construction workers who begin new short-term jobs frequently and may have limited confidence with forms or written scripts.</p></div>
+        <div class="panel"><h3>Participating user</h3><p>Small contractors and supervisors tracking different rates, advances and payment dates for several workers.</p></div>
+        <div class="panel"><h3>Enabling customer</h3><p>Worker-support NGOs, welfare boards, responsible builders and contractor networks that can sponsor access and onboarding.</p></div>
+      </div>
+      <div class="fact-grid">
+        <div class="fact"><strong>~2 crore</strong><span>building and construction workers recorded in the e-Shram figure used in the team’s 2023 Round 1 research</span></div>
+        <div class="fact"><strong>2 lakh</strong><span>workers reached if the service eventually serves only 1% of that national base</span></div>
+        <div class="fact"><strong>10,000</strong><span>work receipts proposed during a focused six-month pilot</span></div>
+      </div>
+      <h3>Initial reachable market</h3>
+      <p>The first target is intentionally smaller than the national figure: ten labour chowks, approximately 2,000 workers and 500 small contractors during six months. The aim is to learn whether both parties will complete confirmation in real hiring conditions before investing in full telephony and national scale.</p>
+      <div class="two-col">
+        <div>
+          <h3>Why use can repeat</h3>
+          <p>A worker may start a new engagement weekly. Each new job creates a fresh need to record the rate and payment date, so the product is useful as a habit rather than a one-time document.</p>
+        </div>
+        <div>
+          <h3>Who benefits beyond the call</h3>
+          <p>Families receiving remittances benefit when fewer wage differences are lost at payday. Contractors benefit from a clearer record and fewer genuine memory disputes.</p>
+        </div>
+      </div>
+      <p class="note">Source note: Ministry of Labour and Employment / e-Shram building and construction worker figure cited in the Round 1 submission. Pilot and 1% figures are planning assumptions, not claimed traction.</p>
+    </main>
+    <footer>Page 5 of 10</footer>
+  </section>
+
+  <section class="page">
+    <header>Voice Work Receipt</header>
+    <main>
+      <div class="overline">Technical design</div>
+      <h2>A keyless prototype with local agreement logic</h2>
+      <div class="architecture">
+        <div class="arch-box"><h3>Browser microphone</h3><p>Consent, live recognition and original audio through standard browser APIs.</p></div>
+        <div class="arrow">→</div>
+        <div class="arch-box"><h3>Local domain engine</h3><p>Indian number normalization, contextual field extraction, missing-term checks and multilingual intent matching.</p></div>
+        <div class="arrow">→</div>
+        <div class="arch-box"><h3>Evidence receipt</h3><p>Worker review, contractor confirmation, correction history, timestamps, replay and download.</p></div>
+      </div>
+      <h3>Technology choices</h3>
+      <table>
+        <thead><tr><th>Layer</th><th>Choice</th><th>Reason for the prototype</th></tr></thead>
+        <tbody>
+          <tr><td>Interface</td><td>React + TypeScript</td><td>Clear state transitions, strict field types and a responsive call-style interface.</td></tr>
+          <tr><td>Speech input</td><td>Web Speech API</td><td>Real voice input without distributing a project API key.</td></tr>
+          <tr><td>Speech output</td><td><code>speechSynthesis</code></td><td>Reads consent, questions, terms and confirmations aloud.</td></tr>
+          <tr><td>Audio evidence</td><td><code>MediaRecorder</code></td><td>Preserves the original voice during the active browser session.</td></tr>
+          <tr><td>Understanding</td><td>Original deterministic parser</td><td>Transparent rules for construction terms and Indian numbers; no hidden paid model.</td></tr>
+          <tr><td>Prototype storage</td><td><code>localStorage</code></td><td>Keeps receipt metadata on the device without a backend account.</td></tr>
+          <tr><td>Packaging</td><td>Docker Compose + Nginx</td><td>One-command, evaluator-controlled startup on port 3000.</td></tr>
+        </tbody>
+      </table>
+      <h3>Data flow</h3>
+      <ol>
+        <li>Speech is converted to a transcript by the browser and recorded separately as audio.</li>
+        <li>The local parser extracts fields and confidence evidence. It does not silently fill missing required terms.</li>
+        <li>Worker and contractor actions move the receipt through explicit evidence states.</li>
+        <li>Metadata stays in the browser. Temporary audio is not uploaded by this prototype.</li>
+      </ol>
+      <div class="callout"><p>The current build deliberately avoids a paid AI model. That keeps the evaluation reproducible and makes dependency costs easy to understand.</p></div>
+    </main>
+    <footer>Page 6 of 10</footer>
+  </section>
+
+  <section class="page">
+    <header>Voice Work Receipt</header>
+    <main>
+      <div class="overline">Third-party dependencies and risks</div>
+      <h2>What the prototype depends on, and what happens if it fails</h2>
+      <table>
+        <thead><tr><th>Dependency</th><th>Current cost</th><th>Main risk</th><th>Fallback or next step</th></tr></thead>
+        <tbody>
+          <tr><td>Browser Web Speech recognition</td><td>No project key; browser/vendor service</td><td>Network outage, browser policy change or uneven accent accuracy.</td><td>Pin Chrome/Edge for the pilot, expose confidence, allow per-field voice retry and text fallback. Evaluate self-hosted Indic ASR in Round 3.</td></tr>
+          <tr><td>Installed speech-synthesis voices</td><td>Free</td><td>Hindi, Bengali or Telugu voice quality varies by device; Bhojpuri has no consistent dedicated browser voice.</td><td>Use the nearest supported voice. Bhojpuri currently uses Hindi speech support. Pre-record critical prompts if quality is poor.</td></tr>
+          <tr><td>MediaRecorder and microphone</td><td>Free browser API</td><td>Permission can be denied, hardware can fail, or audio may be unavailable after refresh.</td><td>Explain the failure, preserve transcript and terms, and never claim audio proof when no audio exists.</td></tr>
+          <tr><td>localStorage</td><td>Free</td><td>Device-local data is not durable, transferable or tamper-resistant.</td><td>Use only for this prototype. Add encrypted storage, audit records and retention controls before field launch.</td></tr>
+          <tr><td>Future phone/WhatsApp provider</td><td>Usage-based per call or message</td><td>Costs can rise and providers can become unavailable.</td><td>Keep calls short, support more than one provider, enable missed-call replay and seek institutional sponsorship.</td></tr>
+        </tbody>
+      </table>
+      <h3>Cost position today</h3>
+      <p>The working Round 2 build has no OpenAI, Google Cloud, telephony or messaging key. Its runtime is a static Nginx site. The main variable cost appears only when real phone calls, hosted speech recognition and durable storage are introduced.</p>
+      <h3>Most important non-technical risk</h3>
+      <div class="risk"><h3>Contractor refusal</h3><p>Some contractors may refuse confirmation because ambiguity benefits them, while a worker may fear losing the job by insisting. A worker-only entry therefore remains clearly marked as one-sided. If dual confirmation stays low in the pilot, the central idea has not worked.</p></div>
+      <h3>How dependency decisions will be made</h3>
+      <p>Round 3 should compare providers on Indian-language accuracy, per-minute cost, data retention, outage history and the ability to export recordings. A cheaper service is not acceptable if it silently changes money values or stores sensitive audio without clear controls.</p>
+    </main>
+    <footer>Page 7 of 10</footer>
+  </section>
+
+  <section class="page">
+    <header>Voice Work Receipt</header>
+    <main>
+      <div class="overline">Trust, privacy and honest limits</div>
+      <h2>The receipt must not claim more evidence than it has</h2>
+      <div class="two-col">
+        <div>
+          <div class="risk"><h3>Consent</h3><p>Worker and contractor are asked separately before their voices are recorded. Refusal ends that recording path.</p></div>
+          <div class="risk"><h3>Misheard money</h3><p>Money is associated with its field, repeated digit by digit and explicitly confirmed. Low-confidence fields remain visible for correction.</p></div>
+          <div class="risk"><h3>Silent overwrite</h3><p>A contractor’s correction is a proposal with its own timestamp. The worker’s original value remains visible until the worker accepts.</p></div>
+          <div class="risk"><h3>False mutual proof</h3><p>Draft, worker-recorded, change-proposed and confirmed-by-both are separate states. Only identical approvals receive the green status.</p></div>
+        </div>
+        <div>
+          <h3>What this prototype does not claim</h3>
+          <ul>
+            <li>It is not a government-issued contract or legal ruling.</li>
+            <li>The second phone call is simulated inside the interface; no real telephony is connected yet.</li>
+            <li>Identity is not verified beyond the people using the prototype.</li>
+            <li>Browser audio blobs are temporary and disappear after refresh.</li>
+            <li>Language support has automated coverage but still needs field testing with regional accents and construction noise.</li>
+            <li>The parser reduces errors; it does not promise perfect transcription.</li>
+          </ul>
+          <h3>Why the fallback still matters</h3>
+          <p>If automatic extraction is wrong, the worker does not need to repeat the full agreement. Each field has a focused microphone action with a native-language question. The worker can speak only the corrected value and then hear the complete agreement again.</p>
+        </div>
+      </div>
+      <div class="callout"><p><strong>Design principle:</strong> uncertainty should be visible and correctable. It should never be converted into confident-looking evidence.</p></div>
+      <h3>Before a real launch</h3>
+      <p>A field version needs encrypted storage, clear deletion periods, identity and phone-number verification, audit logs, legal review, abuse reporting and consent language tested with worker organisations. These are launch requirements, not features to hide behind a prototype label.</p>
+    </main>
+    <footer>Page 8 of 10</footer>
+  </section>
+
+  <section class="page">
+    <header>Voice Work Receipt</header>
+    <main>
+      <div class="overline">Go-to-market and launch plan</div>
+      <h2>Start where workers and contractors already make the agreement</h2>
+      <div class="timeline">
+        <div class="phase"><small>Phase 1 · Assisted pilot</small><h3>Ten labour chowks</h3><p>Run demonstrations between 6:30 and 9:00 a.m. with worker-support NGOs or facilitation centres. Help the first users complete a receipt before work begins.</p></div>
+        <div class="phase"><small>Phase 2 · Contractor utility</small><h3>Make confirmation worth answering</h3><p>Offer a simple spoken ledger of rates, advances and payment dates. The contractor receives fewer genuine memory disputes and one place to replay terms.</p></div>
+        <div class="phase"><small>Phase 3 · Local expansion</small><h3>Grow chowk by chowk</h3><p>Use repeat workers, participating contractors, welfare offices and responsible builders instead of broad app-install advertising.</p></div>
+      </div>
+      <h3>First-user acquisition</h3>
+      <div class="two-col">
+        <div class="panel"><h3>For workers</h3><ul><li>Two-minute live demonstration using a real wage example</li><li>Local-language posters and a missed-call number when telephony is added</li><li>Onboarding through trusted worker groups rather than unknown online ads</li><li>Free receipt creation and replay</li></ul></div>
+        <div class="panel"><h3>For contractors</h3><ul><li>Position the product as a memory and crew-record tool, not only a complaint tool</li><li>Show how advances and different rates stay organised</li><li>Keep confirmation calls short</li><li>Offer optional exports and reminders after the core flow proves useful</li></ul></div>
+      </div>
+      <h3>Built-in growth loop</h3>
+      <p>Every receipt naturally involves one worker and one contractor. A worker introduces the contractor to the service; a participating contractor can then use it with additional workers. The transaction itself creates the next introduction.</p>
+      <h3>Sustainable model</h3>
+      <p>The worker path should remain free. Revenue can come later from optional contractor crew-management features or institutional deployments sponsored by builders, NGOs or welfare programmes. The basic evidence should not sit behind a worker paywall.</p>
+      <div class="callout"><p>The launch goal is not the largest download number. It is a repeatable confirmation habit at a small number of hiring points.</p></div>
+    </main>
+    <footer>Page 9 of 10</footer>
+  </section>
+
+  <section class="page">
+    <header>Voice Work Receipt</header>
+    <main>
+      <div class="overline">Impact plan and next steps</div>
+      <h2>Success means fewer disputed paydays</h2>
+      <table class="metric-table">
+        <thead><tr><th>Six-month pilot measure</th><th>Target</th><th>Why it matters</th></tr></thead>
+        <tbody>
+          <tr><td>Reported term disputes</td><td>30% reduction against a comparable baseline</td><td>Measures whether wage, overtime, advance and payment-date disagreements actually fall.</td></tr>
+          <tr><td>Independent completion</td><td>70% completed without help in under four minutes</td><td>Shows that voice reduces rather than adds friction.</td></tr>
+          <tr><td>Dual confirmation</td><td>60% confirmed by both parties</td><td>Tests the central promise. Private notes alone are not enough.</td></tr>
+          <tr><td>Repeat worker use</td><td>40% create another receipt</td><td>Shows that the product is useful beyond a supervised demonstration.</td></tr>
+          <tr><td>Receipt retrieval</td><td>Workers can replay and explain key terms without help</td><td>Checks practical access at payday.</td></tr>
+        </tbody>
+      </table>
+      <div class="two-col">
+        <div>
+          <h3>Round 2 proves</h3>
+          <ul class="checklist">
+            <li>Real multilingual voice input and spoken output</li>
+            <li>Indian-number and wage protection</li>
+            <li>Worker review and focused voice correction</li>
+            <li>Two-party confirmation and correction history</li>
+            <li>Keyless, one-command Docker startup</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Round 3 should develop</h3>
+          <ul>
+            <li>Real incoming and outgoing phone calls</li>
+            <li>Encrypted durable receipts and call-back replay</li>
+            <li>WhatsApp text copies for smartphone users</li>
+            <li>Field evaluation across accents, noise and language mixing</li>
+            <li>Identity, retention and abuse controls</li>
+          </ul>
+        </div>
+      </div>
+      <h3>Conclusion</h3>
+      <p>This project addresses a narrow but repeated failure: important work terms disappear because they were never captured in a form both people can use. The prototype does not ask a worker to become comfortable with paperwork before receiving evidence. It starts from the spoken agreement, checks the most damaging errors and asks the other party to confirm the same record.</p>
+      <p>The most useful outcome is not a longer transcript. It is a short receipt that can settle a payday question in seconds: what rate was agreed, what advance was paid and when payment was due.</p>
+      <div class="closing"><p>The conversation that sets the wage becomes a receipt both sides can hear.</p></div>
+    </main>
+    <footer>Page 10 of 10</footer>
+  </section>
+</body>
+</html>
