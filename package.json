@@ -17,7 +17,8 @@
     "report:preview": "node scripts/render-report-preview.mjs",
     "project:check": "node scripts/project-check.mjs",
     "app:check": "node scripts/render-check.mjs",
-    "app:preview": "node scripts/render-preview.mjs"
+    "app:preview": "node scripts/render-preview.mjs",
+    "readme:check": "node scripts/validate-readme.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
